@@ -41,6 +41,16 @@ const sendEmail = async (to, subject, text, html) => {
   }
 };
 
-module.exports = sendEmail;
+async function sendRegisterationEmail(userEmail, name){
+  const subject = "Welcome to bank transaction";
+  const text = `Hello ${name},\n\nThank you for registering with our bank transaction service. We are excited to have you on board!\n\nBest regards,\nBank Transaction Team`;
+  const html = `<p>Hello ${name},</p><p>Thank you for registering with our bank transaction service. We are excited to have you on board!</p><p>Best regards,<br>Bank Transaction Team</p>`;
 
-module.exports = transporter;
+  await sendEmail(userEmail, subject, text, html);
+}
+
+module.exports = {
+  sendRegisterationEmail
+}
+
+//module.exports = transporter;
